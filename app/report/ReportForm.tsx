@@ -110,10 +110,17 @@ export const ReportForm = () => {
             isInvalid={!!errors.date}
             errorMessage={errors.date?.message}
             value={watch('date')}
-            onChange={(v) => {
-              setValue('date', v)
-              clearErrors('date')
-            }}
+              onChange={(v) => {
+                if (v) {
+                  setValue('date', v)
+                  clearErrors('date')
+                } else {
+                  // 处理空值情况，可以设置为 null 或 undefined
+                  setValue('date', null as any)
+                  // 或者设置错误
+                  // setError('date', { type: 'required', message: '日期不能为空' })
+                }
+              }}
           />
 
           <Input
